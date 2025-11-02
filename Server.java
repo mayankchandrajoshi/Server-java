@@ -22,8 +22,11 @@ public class Server {
 
                 System.out.println("Connection accepeted from client : "+acceptedConnection.getRemoteSocketAddress());
 
-                PrintWriter toClient = new PrintWriter(acceptedConnection.getOutputStream());
+                PrintWriter toClient = new PrintWriter(acceptedConnection.getOutputStream(),true);
                 BufferedReader fromClient = new BufferedReader((new InputStreamReader(acceptedConnection.getInputStream())));
+
+                
+                System.out.println("Response from the client : "+fromClient.readLine());
 
                 toClient.println("Hello from the server");
 
